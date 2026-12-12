@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useRef, useState, type MutableRefObject } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { ArrowDownRight, ArrowUpRight, Activity, MapPin, ShieldCheck, Waves, Layers3, RotateCcw, Zap } from 'lucide-react';
@@ -61,7 +61,7 @@ function Hotspot({ position, active, onClick }: { position: [number, number, num
   );
 }
 
-function CityModel({ layer, selected, setSelected, pointer }: { layer: Layer; selected: number; setSelected: (n: number) => void; pointer: React.MutableRefObject<THREE.Vector2> }) {
+function CityModel({ layer, selected, setSelected, pointer }: { layer: Layer; selected: number; setSelected: (n: number) => void; pointer: MutableRefObject<THREE.Vector2> }) {
   const city = useRef<THREE.Group>(null);
   const { viewport } = useThree();
   useFrame((state, delta) => {
